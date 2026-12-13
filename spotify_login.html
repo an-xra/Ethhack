@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="style.css" rel="stylesheet">
+
+</head>
+<body>
+  <main class="login">
+
+    <svg class="logo" viewBox="0 0 48 48" aria-label="Logo">
+      <circle cx="24" cy="24" r="24" fill="#fff"/>
+      <g fill="none" stroke="#121212" stroke-linecap="round">
+        <path d="M11 17.5c9-2.6 19-1.8 27 2.5" stroke-width="4"/>
+        <path d="M12.5 24.5c7.5-2 15.5-1.3 22 2" stroke-width="3.4"/>
+        <path d="M14 31c6-1.5 12-1 17 1.5" stroke-width="2.8"/>
+      </g>
+    </svg>
+
+    <h1>Welcome back</h1>
+
+    <form id="loginForm" novalidate>
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" autocomplete="email" required>
+      <p class="error" id="emailError" role="alert" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M12 7v6"/>
+          <path d="M12 16.5h.01" stroke-width="2.6"/>
+        </svg>
+        <span id="emailErrorText"></span>
+      </p>
+
+      <div class="password-wrap" id="passwordWrap" aria-hidden="true">
+        <label for="password">Password</label>
+        <div class="input-wrap">
+          <input type="password" id="password" name="password"
+                 autocomplete="current-password" required disabled>
+          <button type="button" class="toggle-pw" id="togglePw"
+                  aria-label="Show password" aria-pressed="false" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/>
+              <circle cx="12" cy="12" r="3"/>
+              <path class="slash" d="M4 20L20 4"/>
+            </svg>
+          </button>
+        </div>
+        <p class="error" id="passwordError" role="alert" hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+       stroke-linecap="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="10"/>
+    <path d="M12 7v6"/>
+    <path d="M12 16.5h.01" stroke-width="2.6"/>
+  </svg>
+  <span id="passwordErrorText"></span>
+</p>
+      </div>
+
+      <button type="submit" class="btn btn-primary" id="submitBtn">Continue</button>
+    </form>
+
+    <p class="divider">or</p>
+
+    <div class="providers">
+      <button class="btn btn-outline" type="button">
+        <svg class="btn-logo" viewBox="0 0 48 48">
+          <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/>
+          <path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/>
+          <path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3.1-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.100 0 24s.9 7.600 2.600 10.800l7.900-6.100z"/>
+          <path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.600-5.900c-2.100 1.400-4.900 2.300-8.300 2.300-6.300 0-11.600-4.100-13.500-9.800l-7.900 6.100C6.500 42.600 14.600 48 24 48z"/>
+        </svg>
+        <span>Continue with Google</span>
+      </button>
+
+      <button class="btn btn-outline" type="button">
+        <svg class="btn-logo" viewBox="0 0 48 48">
+          <circle cx="24" cy="24" r="24" fill="#1877F2"/>
+          <path fill="#fff" d="M26.600 48V30.500h5.900l.9-6.900h-6.800v-4.400c0-2 .6-3.300 3.400-3.300h3.600V9.700c-.6-.1-2.800-.3-5.300-.3-5.200 0-8.800 3.200-8.800 9v5.200h-5.900v6.900h5.900V48z"/>
+        </svg>
+        Continue with Facebook
+      </button>
+
+      <button class="btn btn-outline" type="button">
+        <svg class="btn-logo" viewBox="0 0 24 24" fill="#fff">
+          <path d="M16.400 12.600c0-2.400 2-3.500 2.100-3.600-1.200-1.700-3-1.900-3.600-2-1.500-.2-3 .9-3.800.9s-2-.9-3.300-.9C6.100 7 4.500 8 3.700 9.500c-1.800 3.100-.5 7.600 1.200 10.100.8 1.200 1.800 2.600 3.100 2.500 1.200 0 1.700-.8 3.200-.8s1.900.8 3.200.8c1.300 0 2.200-1.200 3-2.400.9-1.400 1.300-2.700 1.400-2.800-.1 0-2.400-.9-2.400-4.300zM14 5.200c.7-.8 1.100-1.900 1-3-1 0-2.100.6-2.800 1.400-.6.700-1.200 1.800-1 2.900 1.100.1 2.100-.5 2.800-1.300z"/>
+        </svg>
+        Continue with Apple
+      </button>
+    </div>
+
+    <div class="signup">
+      Don't have an account?
+      <a href="">Sign up</a>
+    </div>
+
+    <p class="legal">
+      This site is protected by reCAPTCHA and the Google
+      <a href="https://policies.google.com/privacy">Privacy Policy</a> and <a href="https://policies.google.com/terms">Terms of Service</a> apply.
+    </p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
