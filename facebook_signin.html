@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<title>Log In</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+  :root {
+    --bg: #ffffff;
+    --text: #050505;
+    --text-secondary: #65676b;
+    --border: #dddfe2;
+    --accent: #1877F2;
+    --placeholder-bg: #1877F2;
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    --bg: #18191a;
+    --text: #e4e6eb;
+    --text-secondary: #b0b3b8;
+    --border: #3a3b3c;
+    --accent: #1877F2;
+    --placeholder-bg: #1877F2;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .lang-selector {
+    margin-top: 28px;
+    font-size: 1rem;
+    color: var(--text-secondary);
+  }
+  .logo-wrap {
+    margin-top: 70px;
+    margin-bottom: 70px;
+  }
+  
+  .logo-circle svg {
+    width: 44px;
+    height: 44px;
+  }
+  form {
+    width: 100%;
+    max-width: 420px;
+    padding: 0 24px;
+  }
+  input {
+    width: 100%;
+    padding: 18px 18px;
+    font-size: 1.1rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+    margin-bottom: 14px;
+    transition: border-color 0.15s ease;
+  }
+  input:focus {
+    border-color: var(--accent);
+  }
+  input::placeholder {
+    color: var(--text-secondary);
+  }
+  button.login-btn {
+    width: 100%;
+    padding: 16px 18px;
+    font-size: 1.15rem;
+    font-weight: 400;
+    border: none;
+    border-radius: 28px;
+    background: var(--accent);
+    color: #fff;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+  button.login-btn:hover {
+    filter: brightness(1.05);
+  }
+  .forgot-link {
+    display: block;
+    text-align: center;
+    margin-top: 24px;
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .forgot-link:hover {
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+
+<p class="lang-selector">English (US)</p>
+
+<div class="logo-wrap">
+  <div class="logo-circle">
+    <svg viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="24" fill="#1877F2"/>
+    <path fill="#fff" d="M26.6 48V30.5h5.9l.9-6.9h-6.8v-4.4c0-2 .6-3.3 3.4-3.3h3.6V9.7c-.6-.1-2.8-.3-5.3-.3-5.2 0-8.8 3.2-8.8 9v5.2h-5.9v6.9h5.9V48z"/>
+  </svg>
+  </div>
+</div>
+
+<form onsubmit="return false;">
+  <input type="text" placeholder="Mobile number or email" />
+  <input type="password" placeholder="Password" />
+  <button class="login-btn" type="submit">Log in</button>
+  <a href="#" class="forgot-link">Forgot password?</a>
+</form>
+
+</body>
+</html>
