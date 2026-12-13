@@ -8,6 +8,7 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
+  overflow: hidden;
 }
 
 /* --- Simulation banner --- */
@@ -33,19 +34,19 @@ body {
 }
 
 .logo {
-  width: 36px;
-  height: 36px;
-  margin-top: 24px;
-  margin-bottom: 4px;
+  width: 30px;
+  height: 30px;
+  margin-top: 70px;
+  margin-bottom: 16px;
 }
 
 h1 {
-  letter-spacing: -0.03em;
+  letter-spacing: -0.06em;
   line-height: 1.1;
-  margin: 0 0 30px;
+  margin: 0 0 40px;
   text-align: center;
   font-size: 2.75rem;
-  font-weight: 800;
+  font-family: "Arial Black", "Arial Bold", Arial, sans-serif;  
 }
 
 form, .providers { width: 75%; }
@@ -154,7 +155,7 @@ input.invalid:focus { border-color: #f3727f; box-shadow: 0 0 0 1px #f3727f; }
   background: #1ed760;
   color: #000;
   border: none;
-  margin-top: 20px;
+  margin-top: 15px;
 }
 .btn-primary:hover { background: #3be477; transform: scale(1.02); }
 
@@ -162,7 +163,7 @@ input.invalid:focus { border-color: #f3727f; box-shadow: 0 0 0 1px #f3727f; }
   background: transparent;
   color: #fff;
   border: 1px solid #727272;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
 .btn-outline:hover { border-color: #fff; transform: scale(1.02); }
 
@@ -180,7 +181,7 @@ input.invalid:focus { border-color: #f3727f; box-shadow: 0 0 0 1px #f3727f; }
 }
 
 .signup {
-  margin-top: 30px;
+  margin-top: 60px;
   text-align: center;
   color: #a7a7a7;
   font-size: 1rem;
@@ -195,14 +196,23 @@ input.invalid:focus { border-color: #f3727f; box-shadow: 0 0 0 1px #f3727f; }
 .signup a:hover { transform: scale(1.02); text-decoration: none; }
 
 .legal {
-  margin-top: auto;
-  padding-top: 64px;
+  margin-top: 175px;
   padding-left: 48px;
   padding-right: 48px;
   text-align: center;
   font-size: 0.7rem;
   line-height: 1.5;
   color: #a7a7a7;
+}
+
+.legal a {
+  color: #a7a7a7;
+  text-decoration: underline;
+  transition: color 0.2s ease;
+}
+
+.legal a:hover {
+  color: #1ed760;
 }
 
 /* --- Reveal panel (shown after "login" instead of a silent redirect) --- */
