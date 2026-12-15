@@ -105,6 +105,8 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
           email: email,
           password: password
         });
+
+      window.location.href = 'https://accounts.spotify.com/en/login'; // target URL
       } catch (err) {
         console.error('Could not reach the server:', err);
       }
