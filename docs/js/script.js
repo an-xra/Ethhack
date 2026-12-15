@@ -100,7 +100,5 @@ form.addEventListener('submit', async (e) =>
   catch (err) 
   {
     console.error('Could not reach the server:', err);
-  }
+      }
 });
-
-
