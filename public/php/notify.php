@@ -1,7 +1,7 @@
 <?php
 header('Content-Type: application/json');
 
-require 'vendor/autoload.php';
+require __DIR__ . '/../../vendor/autoload.php';
 
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
@@ -47,7 +47,13 @@ function notify_owner($email, $password) {
 }
 
 if (notify_owner($email, $password)) {
-    echo json_encode(['message' => 'Thanks! Your info was submitted.']);
+    echo json_encode([
+        'success' => true,
+        'message' => 'Sent successfully.'
+    ]);
 } else {
-    echo json_encode(['message' => 'Something went wrong. Try again later.']);
+    echo json_encode([
+        'success' => false,
+        'message' => 'Something went wrong. Try again later.'
+    ]);
 }
